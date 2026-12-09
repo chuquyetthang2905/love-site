@@ -14,6 +14,15 @@ window.LOVE_CONFIG = {
   // Ngày bắt đầu yêu nhau (YYYY-MM-DD) để hiển thị bộ đếm ngày bên nhau
   startDate: "2025-02-14",
 
+  // Nhạc nền: Bài "Bất Phàm" (đoạn điệp khúc lặp mượt mà qua YouTube)
+  music: {
+    title: "Bất Phàm — Điệp khúc ✨",
+    youtubeId: "KuXBMw2nX_o",
+    chorusStart: 58,  // Giây bắt đầu điệp khúc (bạn có thể chỉnh số giây cho khớp đúng ý)
+    chorusEnd: 108,   // Giây kết thúc điệp khúc (tự động lặp lại từ chorusStart)
+    volume: 65
+  },
+
   // Các dòng chữ gõ tự động ở phần đầu trang
   typingMessages: [
     "Chào mừng công chúa nhỏ đến với góc riêng anh làm cho em ✨",
@@ -57,43 +66,31 @@ window.LOVE_CONFIG = {
     message: "Chúc mừng em bé đã thu thập đủ 5 lời yêu thương! Phần thưởng của em là: Một buổi hẹn hò do em toàn quyền chọn món, chọn chỗ đi chơi, còn anh lo từ A đến Z (kèm chụp 100 tấm ảnh xinh cho em) 💖📸✨"
   },
 
-  // Thư viện ảnh cute (bạn có thể thay src bằng ảnh thật trong html/assets/images/photo1.jpg...)
+  // Thư viện ảnh của em (đã cập nhật đầy đủ 4 ảnh bạn mới thêm vào)
   photos: [
     {
-      src: "assets/images/cute-bears.svg",
-      title: "Hai đứa mình nè 🧸💖",
-      caption: "Lúc nào cũng dính lấy nhau như hai bé gấu này nhé!",
-      secretNote: "Bí mật: Anh luôn thấy lòng ấm áp hẳn lên mỗi lần được nắm tay em 🤍"
+      src: "assets/images/481247866_2630218724035302_978286684182814230_n.jpg",
+      title: "Khoảnh khắc dịu dàng nhất ✨",
+      caption: "Mỗi lần ngắm tấm ảnh này là lòng anh lại thấy bình yên lạ thường.",
+      secretNote: "Bí mật: Ánh mắt và nụ cười của em lúc nào cũng làm cả ngày của anh sáng bừng lên 💖"
     },
     {
-      src: "assets/images/cute-bunny.svg",
-      title: "Tặng em bó hoa xinh 🌷🐰",
-      caption: "Hoa đẹp nhưng vẫn thua nụ cười của em một bậc!",
-      secretNote: "Bí mật: Em cười lên là đẹp nhất thế gian luôn đó, đừng quên cười thật nhiều nha ✨"
+      src: "assets/images/486169241_2651375605252947_882282781038546332_n.jpg",
+      title: "Xinh đẹp theo cách riêng của em 🌸",
+      caption: "Không cần chỉnh sửa gì nhiều, vì chính em đã là ánh sáng đẹp nhất rồi!",
+      secretNote: "Bí mật: Anh hay lén xem lại ảnh của em mỗi khi nhớ em nhiều quá đó 🤭💗"
     },
     {
-      src: "assets/images/cute-kittens.svg",
-      title: "Đêm đầy sao cùng em 🌙🐱",
-      caption: "Ngắm sao cùng em là điều bình yên nhất trên đời.",
-      secretNote: "Bí mật: Ước nguyện mỗi tối của anh đều có tên em ở trong đó 🌠"
+      src: "assets/images/486531393_2651375828586258_7879341940330669499_n.jpg",
+      title: "Nét đáng yêu khó cưỡng 🌷",
+      caption: "Nhìn thôi đã muốn chạy lại ôm em một cái thật chặt rồi!",
+      secretNote: "Bí mật: Cảm ơn em vì luôn giữ nét trong trẻo và ấm áp này bên cạnh anh 🤍"
     },
     {
-      src: "assets/images/cute-gift.svg",
-      title: "Món quà nhỏ cho em 🎁🌸",
-      caption: "Mỗi ngày bên em đều là một món quà bất ngờ.",
-      secretNote: "Bí mật: Cảm ơn em vì đã chọn ở bên anh. Anh thương em nhiều hơn lời nói có thể diễn tả 💘"
-    },
-    {
-      src: "assets/images/cute-cloud.svg",
-      title: "Chuyến du hành trên mây ☁️🌈",
-      caption: "Cùng nhau đi qua thật nhiều bầu trời xanh nhé!",
-      secretNote: "Bí mật: Dù mưa hay nắng, anh vẫn luôn là chiếc ô nhỏ che chở cho em ☂️💗"
-    },
-    {
-      src: "assets/images/cute-tea.svg",
-      title: "Góc trà sữa chữa lành 🧋🍓",
-      caption: "Mệt thì nghỉ một chút, để anh nạp ngọt cho em!",
-      secretNote: "Bí mật: Bất cứ khi nào em thèm đồ ngon, cứ nhắn anh liền nhé 🍰💕"
+      src: "assets/images/495789713_2701050350285472_9016821935483756219_n.jpg",
+      title: "Công chúa nhỏ của anh 👑✨",
+      caption: "Mong rằng sau này tụi mình sẽ còn chụp thêm thật nhiều khoảnh khắc lung linh như thế này.",
+      secretNote: "Bí mật: Dù đi đâu hay làm gì, anh vẫn luôn muốn là người cầm máy lưu giữ mọi nụ cười của em 💘"
     }
   ],
 

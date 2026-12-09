@@ -32,11 +32,35 @@
   }
 
   // ------------------------------------------------------------
-  // 2. Gentle Synthesized Music Box (Web Audio API, no MP3 needed)
+  // 2. Nhạc nền "Bất Phàm" (Đoạn Điệp Khúc via YouTube API)
+  //    + Fallback Hộp nhạc Web Audio API khi offline
   // ------------------------------------------------------------
   let audioCtx = null;
   let musicPlaying = false;
-  let musicTimer = null;
+  let fallbackTimer = null;
+  let ytPlayer = null;
+  let ytReady = false;
+  let pendingPlay = false;
+  let chorusWatcher = null;
+  let noteFloatTimer = null;
+
+  const musicCfg = cfg.music || {
+    title: "Bất Phàm — Điệp khúc ✨",
+    youtubeId: "KuXBMw2nX_o",
+    chorusStart: 58,
+    chorusEnd: 108,
+    volume: 65
+  };
+
+  const musicToggle = document.getElementById("musicToggle");
+  const musicDock = document.getElementById("musicDock");
+  const dockPlayBtn = document.getElementById("dockPlayBtn");
+  const dockSongTitle = document.getElementById("dockSongTitle");
+  const dockStatus = document.getElementById("dockStatus");
+  const replayChorusBtn = document.getElementById("replayChorusBtn");
+
+  if (dockSongTitle) dockSongTitle.textContent = musicCfg.title;
+
   const melody = [
     523.25, 659.25, 783.99, 1046.5,
     880.0, 783.99, 659.25, 587.33,
@@ -45,7 +69,7 @@
   ];
   let noteStep = 0;
 
-  function playChime(freq, duration = 0.55, volume = 0.045) {
+  function playChime(freq, duration = 0.55, volume = 0.038) {
     if (!freq) return;
     if (!audioCtx) {
       const Ctx = window.AudioContext || window.webkitAudioContext;
@@ -68,28 +92,182 @@
     osc.stop(audioCtx.currentTime + duration + 0.02);
   }
 
-  const musicToggle = document.getElementById("musicToggle");
-  function setMusic(on) {
-    musicPlaying = on;
-    musicToggle.classList.toggle("active", on);
-    if (on) {
-      if (musicTimer) clearInterval(musicTimer);
+  function spawnFloatingMusicNote() {
+    if (!musicDock || !musicPlaying) return;
+    const rect = musicDock.getBoundingClientRect();
+    const symbols = ["♪", "♫", "✦", "✧", "♬"];
+    const el = document.createElement("span");
+    el.className = "music-note-float";
+    el.textContent = symbols[Math.floor(Math.random() * symbols.length)];
+    el.style.left = `${rect.left + 16 + Math.random() * 55}px`;
+    el.style.top = `${rect.top - 4}px`;
+    el.style.setProperty("--dx", `${(Math.random() - 0.35) * 46}px`);
+    document.body.appendChild(el);
+    setTimeout(() => el.remove(), 3200);
+  }
+
+  function updateMusicUI(playing, statusText) {
+    musicPlaying = playing;
+    if (musicToggle) musicToggle.classList.toggle("active", playing);
+    if (musicDock) musicDock.classList.toggle("playing", playing);
+    if (dockPlayBtn) dockPlayBtn.textContent = playing ? "❚❚" : "▶";
+    if (dockStatus && statusText) dockStatus.textContent = statusText;
+
+    if (playing) {
+      if (!noteFloatTimer) {
+        spawnFloatingMusicNote();
+        noteFloatTimer = setInterval(spawnFloatingMusicNote, 1300);
+      }
+    } else if (noteFloatTimer) {
+      clearInterval(noteFloatTimer);
+      noteFloatTimer = null;
+    }
+  }
+
+  function fadeInYTVolume(targetVol) {
+    if (!ytPlayer || typeof ytPlayer.setVolume !== "function") return;
+    let v = 5;
+    ytPlayer.setVolume(v);
+    const step = setInterval(() => {
+      if (!musicPlaying || !ytPlayer) {
+        clearInterval(step);
+        return;
+      }
+      v = Math.min(targetVol, v + 6);
+      ytPlayer.setVolume(v);
+      if (v >= targetVol) clearInterval(step);
+    }, 110);
+  }
+
+  function startChorusLoopWatcher() {
+    if (chorusWatcher) clearInterval(chorusWatcher);
+    chorusWatcher = setInterval(() => {
+      if (!musicPlaying || !ytPlayer || typeof ytPlayer.getCurrentTime !== "function") return;
+      const t = ytPlayer.getCurrentTime();
+      if (t >= musicCfg.chorusEnd || t < musicCfg.chorusStart - 2) {
+        ytPlayer.seekTo(musicCfg.chorusStart, true);
+      }
+    }, 450);
+  }
+
+  function startFallbackMusicBox() {
+    if (fallbackTimer) clearInterval(fallbackTimer);
+    playChime(melody[noteStep % melody.length]);
+    noteStep++;
+    fallbackTimer = setInterval(() => {
       playChime(melody[noteStep % melody.length]);
       noteStep++;
-      musicTimer = setInterval(() => {
-        playChime(melody[noteStep % melody.length]);
-        noteStep++;
-      }, 620);
-    } else if (musicTimer) {
-      clearInterval(musicTimer);
-      musicTimer = null;
+    }, 640);
+    updateMusicUI(true, "Đang phát giai điệu nhẹ nhàng ✨");
+  }
+
+  function setMusic(on, restartChorus = false) {
+    if (on) {
+      if (ytReady && ytPlayer && typeof ytPlayer.playVideo === "function") {
+        if (fallbackTimer) {
+          clearInterval(fallbackTimer);
+          fallbackTimer = null;
+        }
+        if (restartChorus || ytPlayer.getCurrentTime() < musicCfg.chorusStart || ytPlayer.getCurrentTime() >= musicCfg.chorusEnd) {
+          ytPlayer.seekTo(musicCfg.chorusStart, true);
+        }
+        ytPlayer.playVideo();
+        fadeInYTVolume(musicCfg.volume || 65);
+        startChorusLoopWatcher();
+        updateMusicUI(true, "Đang phát đoạn điệp khúc ✨");
+      } else {
+        // Đợi YouTube sẵn sàng hoặc phát tạm hộp nhạc nếu chưa load kịp
+        pendingPlay = true;
+        updateMusicUI(true, "Đang tải đoạn điệp khúc...");
+        if (!window.YT) {
+          startFallbackMusicBox();
+        }
+      }
+    } else {
+      pendingPlay = false;
+      if (chorusWatcher) {
+        clearInterval(chorusWatcher);
+        chorusWatcher = null;
+      }
+      if (fallbackTimer) {
+        clearInterval(fallbackTimer);
+        fallbackTimer = null;
+      }
+      if (ytReady && ytPlayer && typeof ytPlayer.pauseVideo === "function") {
+        ytPlayer.pauseVideo();
+      }
+      updateMusicUI(false, "Đã tạm dừng — chạm để phát");
     }
+  }
+
+  function initYouTubePlayer() {
+    if (!window.YT || !window.YT.Player || ytPlayer) return;
+    ytPlayer = new window.YT.Player("ytPlayerMount", {
+      height: "1",
+      width: "1",
+      videoId: musicCfg.youtubeId,
+      playerVars: {
+        autoplay: 0,
+        controls: 0,
+        disablekb: 1,
+        fs: 0,
+        modestbranding: 1,
+        playsinline: 1,
+        rel: 0,
+        start: musicCfg.chorusStart
+      },
+      events: {
+        onReady: () => {
+          ytReady = true;
+          ytPlayer.setVolume(musicCfg.volume || 65);
+          if (pendingPlay) {
+            pendingPlay = false;
+            setMusic(true, true);
+          }
+        },
+        onStateChange: (ev) => {
+          if (ev.data === window.YT.PlayerState.ENDED && musicPlaying) {
+            ytPlayer.seekTo(musicCfg.chorusStart, true);
+            ytPlayer.playVideo();
+          }
+        },
+        onError: () => {
+          ytReady = false;
+          if (musicPlaying) startFallbackMusicBox();
+        }
+      }
+    });
+  }
+
+  if (window.YT && window.YT.Player) {
+    initYouTubePlayer();
+  } else {
+    const prevReady = window.onYouTubeIframeAPIReady;
+    window.onYouTubeIframeAPIReady = () => {
+      if (typeof prevReady === "function") prevReady();
+      initYouTubePlayer();
+    };
   }
 
   musicToggle.addEventListener("click", (e) => {
     e.stopPropagation();
     setMusic(!musicPlaying);
   });
+
+  if (dockPlayBtn) {
+    dockPlayBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setMusic(!musicPlaying);
+    });
+  }
+
+  if (replayChorusBtn) {
+    replayChorusBtn.addEventListener("click", (e) => {
+      e.stopPropagation();
+      setMusic(true, true);
+      spawnHeartBurst(W * 0.14, H - 50, 14);
+    });
+  }
 
   // ------------------------------------------------------------
   // 3. Background Canvas (Sakura Petals / Twinkling Stars)
@@ -113,27 +291,122 @@
   resizeCanvases();
   window.addEventListener("resize", resizeCanvases);
 
-  const petals = Array.from({ length: 34 }, () => ({
+  const petals = Array.from({ length: 26 }, () => ({
     x: Math.random() * W,
     y: Math.random() * H,
-    r: 5 + Math.random() * 8,
-    vx: -0.4 + Math.random() * 0.9,
-    vy: 0.55 + Math.random() * 1.1,
+    r: 4.5 + Math.random() * 6.5,
+    vx: -0.25 + Math.random() * 0.55,
+    vy: 0.35 + Math.random() * 0.65,
     rot: Math.random() * Math.PI * 2,
-    vrot: (Math.random() - 0.5) * 0.03,
-    alpha: 0.35 + Math.random() * 0.5
+    vrot: (Math.random() - 0.5) * 0.02,
+    alpha: 0.28 + Math.random() * 0.42
   }));
 
-  const stars = Array.from({ length: 70 }, () => ({
+  // Đom đóm ánh sáng lung linh bay lơ lửng nhẹ nhàng
+  const motes = Array.from({ length: 32 }, () => ({
+    x: Math.random() * W,
+    y: Math.random() * H,
+    r: 1.8 + Math.random() * 3.8,
+    vy: -0.15 - Math.random() * 0.35,
+    vx: (Math.random() - 0.5) * 0.22,
+    phase: Math.random() * Math.PI * 2,
+    speed: 0.02 + Math.random() * 0.025,
+    hue: Math.random() > 0.5 ? "255, 245, 200" : "255, 198, 232"
+  }));
+
+  const stars = Array.from({ length: 75 }, () => ({
     x: Math.random() * W,
     y: Math.random() * H,
     r: 1 + Math.random() * 2.2,
     phase: Math.random() * Math.PI * 2,
-    speed: 0.02 + Math.random() * 0.035
+    speed: 0.018 + Math.random() * 0.03
   }));
 
   const fxParticles = [];
-  const palette = ["#ff5d9e", "#ff8fb8", "#ffb3d9", "#b388ff", "#ffd166", "#7bdff2"];
+  const pixieDust = [];
+  const palette = ["#ff7eb3", "#ffa6cf", "#ffd1e8", "#c4b5fd", "#ffe699", "#b8e8ff"];
+
+  function drawFourPointStar(ctx, x, y, r, color, alpha, rot = 0) {
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.rotate(rot);
+    ctx.globalAlpha = Math.max(0, alpha);
+    ctx.fillStyle = color;
+    ctx.beginPath();
+    for (let i = 0; i < 4; i++) {
+      const a = (i * Math.PI) / 2;
+      ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r);
+      const b = a + Math.PI / 4;
+      ctx.lineTo(Math.cos(b) * (r * 0.32), Math.sin(b) * (r * 0.32));
+    }
+    ctx.closePath();
+    ctx.fill();
+    ctx.restore();
+  }
+
+  function spawnPixieDust(x, y, count = 2, burst = false) {
+    const dustColors = ["#fff7b2", "#ffd6f0", "#ffffff", "#d8c4ff", "#ffe9a8"];
+    for (let i = 0; i < count; i++) {
+      const angle = Math.random() * Math.PI * 2;
+      const speed = burst ? (0.8 + Math.random() * 2.8) : (0.18 + Math.random() * 0.7);
+      pixieDust.push({
+        x: x + (Math.random() - 0.5) * 10,
+        y: y + (Math.random() - 0.5) * 10,
+        vx: Math.cos(angle) * speed,
+        vy: Math.sin(angle) * speed + (burst ? -0.3 : 0.28),
+        r: (burst ? 4 : 2.5) + Math.random() * 4.2,
+        color: dustColors[Math.floor(Math.random() * dustColors.length)],
+        alpha: 0.92,
+        decay: burst ? (0.015 + Math.random() * 0.012) : (0.018 + Math.random() * 0.014),
+        rot: Math.random() * Math.PI,
+        vrot: (Math.random() - 0.5) * 0.08,
+        isStar: Math.random() > 0.35
+      });
+    }
+  }
+
+  // ------------------------------------------------------------
+  // 3b. Cô Tiên Nhỏ Bay Theo Chuột (Smooth Spring Physics)
+  // ------------------------------------------------------------
+  const fairyEl = document.getElementById("fairyFollower");
+  const fairyToggle = document.getElementById("fairyToggle");
+  let fairyEnabled = true;
+  let targetX = W * 0.72;
+  let targetY = H * 0.35;
+  let fairyX = targetX;
+  let fairyY = targetY;
+  let fairyActivated = false;
+  let dustTick = 0;
+
+  if (fairyEl) {
+    fairyEl.classList.add("active");
+  }
+
+  window.addEventListener("mousemove", (e) => {
+    targetX = e.clientX;
+    targetY = e.clientY;
+    fairyActivated = true;
+  }, { passive: true });
+
+  window.addEventListener("touchstart", (e) => {
+    if (e.touches && e.touches[0]) {
+      targetX = e.touches[0].clientX;
+      targetY = e.touches[0].clientY;
+      fairyActivated = true;
+    }
+  }, { passive: true });
+
+  if (fairyToggle) {
+    fairyToggle.addEventListener("click", (e) => {
+      e.stopPropagation();
+      fairyEnabled = !fairyEnabled;
+      fairyToggle.classList.toggle("active", fairyEnabled);
+      if (fairyEl) fairyEl.classList.toggle("fairy-hidden", !fairyEnabled);
+      if (fairyEnabled) {
+        spawnPixieDust(fairyX, fairyY, 16, true);
+      }
+    });
+  }
 
   function drawHeartShape(ctx, x, y, size, color, alpha, rot = 0) {
     ctx.save();
@@ -217,7 +490,79 @@
       }
     }
 
+    // Đom đóm ánh sáng lung linh nhẹ nhàng trong cả 2 chế độ
+    for (const m of motes) {
+      m.x += m.vx + Math.sin(m.phase) * 0.18;
+      m.y += m.vy;
+      m.phase += m.speed;
+      if (m.y < -15) {
+        m.y = H + 15;
+        m.x = Math.random() * W;
+      }
+      const glowAlpha = (isStarry ? 0.55 : 0.42) * (0.4 + 0.6 * Math.sin(m.phase));
+      const grad = bgCtx.createRadialGradient(m.x, m.y, 0, m.x, m.y, m.r * 3.2);
+      grad.addColorStop(0, `rgba(${m.hue}, ${glowAlpha})`);
+      grad.addColorStop(1, `rgba(${m.hue}, 0)`);
+      bgCtx.fillStyle = grad;
+      bgCtx.beginPath();
+      bgCtx.arc(m.x, m.y, m.r * 3.2, 0, Math.PI * 2);
+      bgCtx.fill();
+    }
+
+    // Cập nhật vị trí cô tiên bay mượt theo chuột + rắc bụi tiên
+    if (fairyEl && fairyEnabled) {
+      const offsetX = 24;
+      const offsetY = -36;
+      const desiredX = fairyActivated
+        ? targetX + offsetX
+        : W * 0.72 + Math.cos(performance.now() * 0.001) * 35;
+      const desiredY = fairyActivated
+        ? targetY + offsetY
+        : H * 0.32 + Math.sin(performance.now() * 0.0014) * 22;
+
+      const dx = desiredX - fairyX;
+      const dy = desiredY - fairyY;
+      fairyX += dx * 0.085;
+      fairyY += dy * 0.085;
+
+      if (Math.abs(dx) > 1.5) {
+        fairyEl.classList.toggle("face-left", dx < 0);
+      }
+
+      const tilt = Math.max(-14, Math.min(14, dx * 0.18));
+      fairyEl.style.transform = `translate3d(${fairyX - 34}px, ${fairyY - 34}px, 0) rotate(${tilt}deg)`;
+
+      const speed = Math.hypot(dx, dy);
+      dustTick++;
+      if ((speed > 3.5 && dustTick % 2 === 0) || dustTick % 9 === 0) {
+        const wandOffsetX = fairyEl.classList.contains("face-left") ? -22 : 22;
+        spawnPixieDust(fairyX + wandOffsetX, fairyY - 8, speed > 14 ? 2 : 1, false);
+      }
+    }
+
     fxCtx.clearRect(0, 0, W, H);
+    // Vẽ bụi tiên lấp lánh
+    for (let i = pixieDust.length - 1; i >= 0; i--) {
+      const d = pixieDust[i];
+      d.x += d.vx;
+      d.y += d.vy;
+      d.rot += d.vrot;
+      d.alpha -= d.decay;
+      if (d.alpha <= 0) {
+        pixieDust.splice(i, 1);
+      } else if (d.isStar) {
+        drawFourPointStar(fxCtx, d.x, d.y, d.r, d.color, d.alpha, d.rot);
+      } else {
+        fxCtx.save();
+        fxCtx.globalAlpha = d.alpha;
+        fxCtx.fillStyle = d.color;
+        fxCtx.beginPath();
+        fxCtx.arc(d.x, d.y, d.r * 0.55, 0, Math.PI * 2);
+        fxCtx.fill();
+        fxCtx.restore();
+      }
+    }
+
     for (let i = fxParticles.length - 1; i >= 0; i--) {
       const f = fxParticles[i];
       f.x += f.vx;
@@ -236,9 +581,15 @@
   }
   animateLoop();
 
-  // Click anywhere for cute micro-compliment + tiny heart burst
+  // Click anywhere for cute micro-compliment + tiny heart & pixie dust burst
   document.addEventListener("click", (e) => {
-    if (e.target.closest("button, input, .modal-card, .envelope")) return;
+    if (fairyEl && fairyEnabled) {
+      fairyEl.classList.remove("twinkle");
+      void fairyEl.offsetWidth;
+      fairyEl.classList.add("twinkle");
+      spawnPixieDust(e.clientX, e.clientY, 12, true);
+    }
+    if (e.target.closest("button, input, .modal-card, .envelope, .music-dock")) return;
     spawnHeartBurst(e.clientX, e.clientY, 10);
     const word = cfg.clickWords[Math.floor(Math.random() * cfg.clickWords.length)];
     const el = document.createElement("span");
@@ -283,6 +634,10 @@
     envelopeOverlay.classList.add("fade-out");
     launchFireworksShow(4);
     revealVisibleSections();
+    // Tự động bật đoạn điệp khúc "Bất Phàm" thật mượt khi bước vào trang
+    if (!musicPlaying) {
+      setMusic(true, true);
+    }
   });
 
   // ------------------------------------------------------------
