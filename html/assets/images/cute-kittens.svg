@@ -1,0 +1,56 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="bg3" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#1f1847"/>
+      <stop offset="55%" stop-color="#3a266e"/>
+      <stop offset="100%" stop-color="#69428c"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg3)"/>
+  <!-- Crescent Moon -->
+  <path d="M310 65 A40 40 0 1 0 345 115 A30 30 0 1 1 310 65 Z" fill="#fff3b0"/>
+  <!-- Twinkling Stars -->
+  <circle cx="65" cy="75" r="3" fill="#fff"/>
+  <circle cx="120" cy="52" r="2.5" fill="#ffd6e8"/>
+  <circle cx="195" cy="80" r="3.5" fill="#fff3b0"/>
+  <circle cx="255" cy="55" r="2.2" fill="#fff"/>
+  <circle cx="85" cy="140" r="2" fill="#fff"/>
+  <circle cx="340" cy="170" r="3" fill="#ffd6e8"/>
+  <!-- Floating Lanterns -->
+  <rect x="65" y="165" width="22" height="28" rx="8" fill="#ffb86c"/>
+  <rect x="310" y="195" width="20" height="25" rx="7" fill="#ff9e80"/>
+  <!-- Fluffy Cloud -->
+  <g fill="#f7efff">
+    <circle cx="115" cy="295" r="46"/>
+    <circle cx="170" cy="285" r="58"/>
+    <circle cx="235" cy="285" r="58"/>
+    <circle cx="290" cy="298" r="44"/>
+    <rect x="115" y="295" width="175" height="46" rx="22"/>
+  </g>
+  <!-- Ginger Kitten -->
+  <g transform="translate(160, 232)">
+    <polygon points="-34,-34 -24,-64 -4,-44" fill="#ffb877"/>
+    <polygon points="34,-34 24,-64 4,-44" fill="#ffb877"/>
+    <ellipse cx="0" cy="30" rx="40" ry="34" fill="#ffb877"/>
+    <circle cx="0" cy="-12" r="38" fill="#ffb877"/>
+    <path d="M-16 -14 Q-11 -20 -6 -14" fill="none" stroke="#4a2c40" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M6 -14 Q11 -20 16 -14" fill="none" stroke="#4a2c40" stroke-width="2.8" stroke-linecap="round"/>
+    <ellipse cx="-22" cy="-5" rx="7" ry="4" fill="#ff85a2" opacity="0.7"/>
+    <ellipse cx="22" cy="-5" rx="7" ry="4" fill="#ff85a2" opacity="0.7"/>
+    <path d="M-5 -4 Q0 1 5 -4" fill="none" stroke="#4a2c40" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <!-- White Kitten -->
+  <g transform="translate(242, 236)">
+    <polygon points="-34,-34 -24,-64 -4,-44" fill="#ffffff"/>
+    <polygon points="34,-34 24,-64 4,-44" fill="#ffffff"/>
+    <ellipse cx="0" cy="30" rx="40" ry="34" fill="#ffffff"/>
+    <circle cx="0" cy="-12" r="38" fill="#ffffff"/>
+    <path d="M-16 -14 Q-11 -20 -6 -14" fill="none" stroke="#4a2c40" stroke-width="2.8" stroke-linecap="round"/>
+    <path d="M6 -14 Q11 -20 16 -14" fill="none" stroke="#4a2c40" stroke-width="2.8" stroke-linecap="round"/>
+    <ellipse cx="-22" cy="-5" rx="7" ry="4" fill="#ffa3c2" opacity="0.75"/>
+    <ellipse cx="22" cy="-5" rx="7" ry="4" fill="#ffa3c2" opacity="0.75"/>
+    <path d="M-5 -4 Q0 1 5 -4" fill="none" stroke="#4a2c40" stroke-width="2.4" stroke-linecap="round"/>
+  </g>
+  <!-- Little Heart Above -->
+  <path d="M200 175 C186 164 182 152 190 146 C195 142 199 146 200 150 C201 146 205 142 210 146 C218 152 214 164 200 175 Z" fill="#ff77b7"/>
+</svg>

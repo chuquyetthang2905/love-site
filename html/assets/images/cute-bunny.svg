@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="bg2" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0%" stop-color="#dff3ff"/>
+      <stop offset="65%" stop-color="#fff0f6"/>
+      <stop offset="100%" stop-color="#e9fce8"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg2)"/>
+  <!-- Pastel Rainbow -->
+  <path d="M40 245 A160 160 0 0 1 360 245" fill="none" stroke="#ffb3c6" stroke-width="16" opacity="0.65"/>
+  <path d="M56 245 A144 144 0 0 1 344 245" fill="none" stroke="#ffe599" stroke-width="16" opacity="0.65"/>
+  <path d="M72 245 A128 128 0 0 1 328 245" fill="none" stroke="#b8f2e6" stroke-width="16" opacity="0.65"/>
+  <path d="M88 245 A112 112 0 0 1 312 245" fill="none" stroke="#d8c4ff" stroke-width="16" opacity="0.65"/>
+  <!-- Cute White Bunny -->
+  <g transform="translate(200, 235)">
+    <ellipse cx="-26" cy="-102" rx="18" ry="52" transform="rotate(-10 -26 -102)" fill="#ffffff" stroke="#f0d8e4" stroke-width="3"/>
+    <ellipse cx="-26" cy="-100" rx="9" ry="34" transform="rotate(-10 -26 -100)" fill="#ffc2d8"/>
+    <ellipse cx="26" cy="-102" rx="18" ry="52" transform="rotate(10 26 -102)" fill="#ffffff" stroke="#f0d8e4" stroke-width="3"/>
+    <ellipse cx="26" cy="-100" rx="9" ry="34" transform="rotate(10 26 -100)" fill="#ffc2d8"/>
+    <!-- Pink Bow -->
+    <g transform="translate(26, -64) rotate(14)">
+      <ellipse cx="-14" cy="0" rx="14" ry="9" fill="#ff6ea9"/>
+      <ellipse cx="14" cy="0" rx="14" ry="9" fill="#ff6ea9"/>
+      <circle cx="0" cy="0" r="6" fill="#ff9cc4"/>
+    </g>
+    <!-- Body & Head -->
+    <ellipse cx="0" cy="56" rx="58" ry="60" fill="#ffffff" stroke="#f0d8e4" stroke-width="3"/>
+    <circle cx="0" cy="-18" r="58" fill="#ffffff" stroke="#f0d8e4" stroke-width="3"/>
+    <circle cx="-21" cy="-22" r="5.5" fill="#4a2c40"/>
+    <circle cx="21" cy="-22" r="5.5" fill="#4a2c40"/>
+    <circle cx="-19" cy="-24" r="2" fill="#fff"/>
+    <circle cx="23" cy="-24" r="2" fill="#fff"/>
+    <ellipse cx="-35" cy="-10" rx="10" ry="6" fill="#ff9ec4" opacity="0.7"/>
+    <ellipse cx="35" cy="-10" rx="10" ry="6" fill="#ff9ec4" opacity="0.7"/>
+    <polygon points="0,-13 -5,-8 5,-8" fill="#ff85b3"/>
+    <path d="M-8 -4 Q0 3 8 -4" fill="none" stroke="#6b4257" stroke-width="2.5" stroke-linecap="round"/>
+    <!-- Flower Bouquet -->
+    <g transform="translate(0, 52)">
+      <path d="M-24 6 L0 48 L24 6 Z" fill="#ffd6e8" stroke="#ff9cc4" stroke-width="2.5"/>
+      <line x1="-18" y1="-22" x2="-4" y2="12" stroke="#7bc987" stroke-width="4"/>
+      <line x1="0" y1="-30" x2="0" y2="12" stroke="#7bc987" stroke-width="4"/>
+      <line x1="18" y1="-22" x2="4" y2="12" stroke="#7bc987" stroke-width="4"/>
+      <circle cx="-20" cy="-26" r="14" fill="#ff7eb3"/>
+      <circle cx="0" cy="-34" r="15" fill="#ffd166"/>
+      <circle cx="20" cy="-26" r="14" fill="#c79bff"/>
+      <circle cx="0" cy="-34" r="5" fill="#fff5cc"/>
+    </g>
+  </g>
+</svg>

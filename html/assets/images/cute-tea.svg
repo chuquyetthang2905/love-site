@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="bg6" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff0f5"/>
+      <stop offset="100%" stop-color="#fff7e2"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg6)"/>
+  <!-- Straw -->
+  <rect x="212" y="52" width="22" height="110" rx="8" transform="rotate(12 223 107)" fill="#ff6ea9"/>
+  <!-- Cup -->
+  <g transform="translate(200, 232)">
+    <path d="M-76 -84 L76 -84 L58 106 Q56 122 38 122 L-38 122 Q-56 122 -58 106 Z" fill="#ffe1ec" stroke="#ff9cc4" stroke-width="5"/>
+    <!-- Milk Tea Layer -->
+    <path d="M-67 -20 L67 -20 L55 104 Q53 116 38 116 L-38 116 Q-53 116 -55 104 Z" fill="#f7cfa8"/>
+    <!-- Lid Dome -->
+    <path d="M-82 -84 A82 48 0 0 1 82 -84 Z" fill="#ffffff" opacity="0.88" stroke="#ff9cc4" stroke-width="4"/>
+    <rect x="-86" y="-92" width="172" height="18" rx="9" fill="#ff9cc4"/>
+    <!-- Boba Pearls -->
+    <circle cx="-34" cy="96" r="10" fill="#5c3846"/>
+    <circle cx="-8" cy="100" r="10" fill="#5c3846"/>
+    <circle cx="18" cy="96" r="10" fill="#5c3846"/>
+    <circle cx="38" cy="84" r="9" fill="#5c3846"/>
+    <circle cx="-22" cy="78" r="9" fill="#5c3846"/>
+    <circle cx="6" cy="78" r="9" fill="#5c3846"/>
+    <!-- Kawaii Face -->
+    <circle cx="-24" cy="22" r="6" fill="#4a2c40"/>
+    <circle cx="24" cy="22" r="6" fill="#4a2c40"/>
+    <circle cx="-22" cy="20" r="2" fill="#fff"/>
+    <circle cx="26" cy="20" r="2" fill="#fff"/>
+    <ellipse cx="-38" cy="34" rx="9" ry="5" fill="#ff85b3" opacity="0.75"/>
+    <ellipse cx="38" cy="34" rx="9" ry="5" fill="#ff85b3" opacity="0.75"/>
+    <path d="M-9 34 Q0 44 9 34" fill="none" stroke="#4a2c40" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

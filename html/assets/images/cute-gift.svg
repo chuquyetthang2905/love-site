@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400">
+  <defs>
+    <linearGradient id="bg4" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#fff4e6"/>
+      <stop offset="50%" stop-color="#ffe8f3"/>
+      <stop offset="100%" stop-color="#e8f6ff"/>
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" fill="url(#bg4)"/>
+  <!-- Floating Hearts -->
+  <path d="M120 105 C106 94 102 82 110 76 C115 72 119 76 120 80 C121 76 125 72 130 76 C138 82 134 94 120 105 Z" fill="#ff85b3"/>
+  <path d="M285 95 C274 86 271 77 277 72 C281 69 284 72 285 75 C286 72 289 69 293 72 C299 77 296 86 285 95 Z" fill="#c79bff"/>
+  <path d="M200 72 C188 62 184 51 191 46 C196 42 199 46 200 49 C201 46 204 42 209 46 C216 51 212 62 200 72 Z" fill="#ff5d9e"/>
+  <!-- Meadow -->
+  <ellipse cx="200" cy="370" rx="230" ry="75" fill="#d8f5d2"/>
+  <!-- Cute Gift Box -->
+  <g transform="translate(200, 235)">
+    <rect x="-78" y="-30" width="156" height="125" rx="20" fill="#fff7fb" stroke="#ff9cc4" stroke-width="5"/>
+    <rect x="-86" y="-56" width="172" height="38" rx="14" fill="#ffd1e6" stroke="#ff85b3" stroke-width="4"/>
+    <rect x="-15" y="-56" width="30" height="151" fill="#ff5d9e"/>
+    <rect x="-78" y="20" width="156" height="24" fill="#ff5d9e"/>
+    <!-- Big Bow -->
+    <ellipse cx="-26" cy="-70" rx="30" ry="18" transform="rotate(-18 -26 -70)" fill="#ff5d9e"/>
+    <ellipse cx="26" cy="-70" rx="30" ry="18" transform="rotate(18 26 -70)" fill="#ff5d9e"/>
+    <circle cx="0" cy="-64" r="12" fill="#ff8fb8"/>
+    <!-- Kawaii Face on Gift -->
+    <circle cx="-36" cy="54" r="5" fill="#4a2c40"/>
+    <circle cx="36" cy="54" r="5" fill="#4a2c40"/>
+    <ellipse cx="-48" cy="64" rx="8" ry="4.5" fill="#ff9ec4"/>
+    <ellipse cx="48" cy="64" rx="8" ry="4.5" fill="#ff9ec4"/>
+    <path d="M-9 62 Q0 72 9 62" fill="none" stroke="#4a2c40" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

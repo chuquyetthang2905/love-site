@@ -1,0 +1,281 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Góc Nhỏ Dành Riêng Cho Em 💖</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Quicksand:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body data-theme="pastel">
+  <!-- Background Canvas cho cánh hoa / sao lấp lánh / pháo hoa trái tim -->
+  <canvas id="bgCanvas" aria-hidden="true"></canvas>
+  <canvas id="fxCanvas" aria-hidden="true"></canvas>
+
+  <!-- Floating Lanterns Container -->
+  <div id="lanternSky" class="lantern-sky" aria-hidden="true"></div>
+
+  <!-- Màn hình mở đầu: Phong bì bất ngờ -->
+  <div id="envelopeOverlay" class="envelope-overlay">
+    <div class="envelope-stage">
+      <p class="envelope-hint">✨ Có một bức thư bí mật gửi riêng cho <span data-her-name>Em Bé</span> ✨</p>
+      <div id="envelope" class="envelope" role="button" tabindex="0" aria-label="Mở bức thư bí mật">
+        <div class="envelope-back"></div>
+        <div class="envelope-letter">
+          <div class="letter-inner">
+            <h2 id="openingTitle">Gửi em 💖</h2>
+            <p id="openingBody"></p>
+            <button id="enterSiteBtn" class="btn btn-primary btn-glow" type="button">
+              Khám phá góc nhỏ của em ✨
+            </button>
+          </div>
+        </div>
+        <div class="envelope-front"></div>
+        <div class="envelope-flap"></div>
+        <div class="wax-seal" id="waxSeal">💌</div>
+      </div>
+      <p class="envelope-subhint">Chạm vào dấu sáp trái tim để mở nhé!</p>
+    </div>
+  </div>
+
+  <!-- Thanh điều khiển nổi (Theme + Nhạc hộp nhạc + Pháo hoa) -->
+  <nav class="floating-controls" aria-label="Điều khiển hiệu ứng">
+    <button id="musicToggle" class="icon-pill" type="button" title="Bật/tắt giai điệu hộp nhạc">
+      <span class="pill-icon">🎵</span>
+      <span class="pill-label">Nhạc</span>
+    </button>
+    <button id="themeToggle" class="icon-pill" type="button" title="Đổi giao diện Sáng mộng mơ / Đêm đầy sao">
+      <span class="pill-icon" id="themeIcon">🌙</span>
+      <span class="pill-label" id="themeLabel">Đêm sao</span>
+    </button>
+    <button id="fireworkBtn" class="icon-pill" type="button" title="Bắn pháo hoa trái tim">
+      <span class="pill-icon">🎆</span>
+      <span class="pill-label">Bất ngờ</span>
+    </button>
+  </nav>
+
+  <!-- Nội dung chính -->
+  <main class="container">
+    <!-- HERO SECTION -->
+    <header class="hero card glass-card reveal">
+      <div class="hero-badge">💖 Dành riêng cho <span data-her-name>Em Bé</span></div>
+      <h1 class="hero-title">
+        Xin chào <span class="script-accent" data-her-name>Em Bé</span>! 🌸
+      </h1>
+      <p class="typing-box">
+        <span id="typingText"></span><span class="cursor">|</span>
+      </p>
+
+      <div class="hero-stats">
+        <div class="stat-chip">
+          <span class="stat-emoji">📅</span>
+          <div>
+            <strong id="daysTogether">0</strong>
+            <small>ngày bên nhau</small>
+          </div>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-emoji">🫂</span>
+          <div>
+            <strong id="hugCount">0</strong>
+            <small>cái ôm đã nhận</small>
+          </div>
+        </div>
+        <div class="stat-chip">
+          <span class="stat-emoji">💌</span>
+          <div>
+            <strong id="noteProgress">0/18</strong>
+            <small>lời yêu đã mở</small>
+          </div>
+        </div>
+      </div>
+
+      <!-- Máy đo độ đáng yêu -->
+      <div class="cuteness-meter">
+        <div class="meter-header">
+          <span>✨ Máy đo độ đáng yêu hôm nay</span>
+          <strong id="meterValue">100%</strong>
+        </div>
+        <div class="meter-track">
+          <div id="meterFill" class="meter-fill" style="width: 35%"></div>
+        </div>
+        <button id="boostCutenessBtn" class="btn btn-primary" type="button">
+          Bấm để đo thêm độ đáng yêu của em 💖
+        </button>
+      </div>
+    </header>
+
+    <!-- SECTION 1: HŨ KHEN TẶNG & LỜI YÊU THƯƠNG -->
+    <section class="section card glass-card reveal" id="jarSection">
+      <div class="section-head">
+        <span class="section-kicker">🫙 Hũ Ngọt Ngào</span>
+        <h2>Rút Một Lời Khen & Yêu Thương</h2>
+        <p>Mỗi lần chạm vào chiếc hũ, một mẩu giấy bí mật sẽ bay ra dành tặng em!</p>
+      </div>
+
+      <div class="jar-layout">
+        <div class="jar-stage">
+          <button id="loveJar" class="love-jar" type="button" aria-label="Rút một lời nhắn yêu thương">
+            <div class="jar-lid"></div>
+            <div class="jar-body">
+              <div class="jar-hearts">
+                <span>💌</span><span>💖</span><span>🌸</span><span>⭐</span><span>🍓</span>
+              </div>
+              <span class="jar-label">Chạm em đi!</span>
+            </div>
+          </button>
+          <p class="jar-tip">Mở đủ <strong id="unlockTarget">5</strong> lời nhắn để mở khóa quà bí mật 🎁</p>
+        </div>
+
+        <div class="note-display-wrap">
+          <div id="noteCard" class="note-card">
+            <span id="noteTag" class="note-tag">Sẵn sàng</span>
+            <p id="noteText" class="note-text">
+              Chạm vào chiếc hũ bên cạnh để xem hôm nay anh muốn khen em điều gì nhé 🌷
+            </p>
+            <div class="note-footer">
+              <span class="note-from">— Từ <span data-your-name>Anh</span> với thật nhiều thương yêu 💘</span>
+            </div>
+          </div>
+
+          <div class="jar-actions">
+            <button id="drawNoteBtn" class="btn btn-primary" type="button">✨ Rút lời nhắn mới</button>
+            <button id="secretRewardBtn" class="btn btn-secret hidden" type="button">🎁 Mở Kho Báu Bí Mật!</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: THƯ VIỆN ẢNH CUTE ĐA HIỆU ỨNG -->
+    <section class="section card glass-card reveal" id="gallerySection">
+      <div class="section-head">
+        <span class="section-kicker">📸 Kỷ Niệm Cute</span>
+        <h2>Thư Viện Ảnh Đáng Yêu Đa Hiệu Ứng</h2>
+        <p>Chọn chế độ hiển thị bên dưới để chơi với các hiệu ứng ảnh khác nhau nhé!</p>
+      </div>
+
+      <div class="mode-switcher" role="tablist" aria-label="Chọn hiệu ứng hiển thị ảnh">
+        <button class="mode-btn active" data-mode="polaroid" type="button">📷 Polaroid Đung Đưa</button>
+        <button class="mode-btn" data-mode="flip" type="button">🃏 Lật Thẻ Bí Mật</button>
+        <button class="mode-btn" data-mode="carousel" type="button">🎡 Vòng Quay 3D</button>
+      </div>
+
+      <!-- Chế độ 1 & 2: Grid Polaroid / Flip Cards -->
+      <div id="galleryGrid" class="gallery-grid mode-polaroid"></div>
+
+      <!-- Chế độ 3: Vòng quay 3D -->
+      <div id="carouselWrap" class="carousel-wrap hidden">
+        <div class="carousel-scene">
+          <div id="carouselRing" class="carousel-ring"></div>
+        </div>
+        <div class="carousel-controls">
+          <button id="prevSlideBtn" class="btn btn-soft" type="button">⬅️ Ảnh trước</button>
+          <button id="autoSpinBtn" class="btn btn-soft" type="button">⏸️ Dừng xoay</button>
+          <button id="nextSlideBtn" class="btn btn-soft" type="button">Ảnh sau ➡️</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: MINI-GAME BẤT NGỜ (NÚT CHẠY TRỐN) -->
+    <section class="section card glass-card reveal" id="gameSection">
+      <div class="section-head">
+        <span class="section-kicker">🎮 Trò Chơi Nhỏ</span>
+        <h2>Câu Hỏi Quan Trọng Nhất Hôm Nay!</h2>
+        <p class="game-question">Em bé có thương <span data-your-name>anh</span> thật nhiều không nào? 🥺💖</p>
+      </div>
+
+      <div id="gameArena" class="game-arena">
+        <button id="yesBtn" class="btn btn-primary btn-yes" type="button">
+          Có chứ, thương nhiều lắm! 💖
+        </button>
+        <button id="noBtn" class="btn btn-soft btn-no" type="button">
+          Không đâu 😜
+        </button>
+      </div>
+
+      <div id="certificateBox" class="certificate-box hidden">
+        <div class="certificate-inner">
+          <div class="cert-ribbon">🏆 CHỨNG NHẬN CHÍNH THỨC 🏆</div>
+          <h3>Em Bé Đáng Yêu Nhất Hệ Mặt Trời</h3>
+          <p>
+            Trao tặng cho <strong data-her-name>Em Bé</strong> vì đã làm tan chảy trái tim của
+            <strong data-your-name>Anh</strong> mỗi ngày!
+          </p>
+          <p class="cert-stamp">💖 Hiệu lực: Mãi mãi về sau 💖</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: ÔM TỪ XA & THẢ ĐÈN TRỜI ƯỚC NGUYỆN -->
+    <section class="section dual-grid reveal">
+      <div class="card glass-card mini-panel">
+        <span class="section-kicker">🫂 Nạp Năng Lượng</span>
+        <h3>Gửi Em Một Cái Ôm Thật Chặt</h3>
+        <p>Mỗi lần thấy hơi mệt hay nhớ anh, cứ bấm nút bên dưới nha!</p>
+        <div id="hugStage" class="hug-stage">
+          <div class="hug-avatar">🧸💖🐰</div>
+          <p id="hugMessage" class="hug-message">Sẵn sàng ôm em vào lòng...</p>
+        </div>
+        <button id="hugBtn" class="btn btn-primary" type="button">🫂 Nhận cái ôm ngay!</button>
+      </div>
+
+      <div class="card glass-card mini-panel">
+        <span class="section-kicker">🏮 Đèn Trời Ước Nguyện</span>
+        <h3>Thả Lời Nhắn Lên Bầu Trời</h3>
+        <p>Viết một điều ước hoặc lời nhắn nhỏ rồi thả bay lên màn hình nhé!</p>
+        <form id="lanternForm" class="lantern-form">
+          <input
+            id="lanternInput"
+            type="text"
+            maxlength="60"
+            placeholder="Ví dụ: Cuối tuần đi ăn ngon cùng nhau nha..."
+            autocomplete="off"
+          />
+          <button class="btn btn-primary" type="submit">🏮 Thả đèn lên trời</button>
+        </form>
+        <div class="quick-wishes">
+          <button class="chip-btn" type="button" data-wish="Mãi vui vẻ bên nhau 💖">Mãi vui vẻ 💖</button>
+          <button class="chip-btn" type="button" data-wish="Đi uống trà sữa 🧋">Đi uống trà sữa 🧋</button>
+          <button class="chip-btn" type="button" data-wish="Ôm anh một cái 🫂">Ôm anh cái 🫂</button>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <p>Made with 💖 by <span data-your-name>Anh</span> — dành tặng riêng cho <span data-her-name>Em Bé</span> ✨</p>
+    </footer>
+  </main>
+
+  <!-- Modal Lightbox xem ảnh lớn + hiệu ứng tim -->
+  <div id="lightboxModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="lightboxTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card">
+      <button class="modal-close" type="button" data-close-modal aria-label="Đóng">✕</button>
+      <div class="lightbox-img-wrap">
+        <img id="lightboxImg" src="" alt="" />
+      </div>
+      <h3 id="lightboxTitle"></h3>
+      <p id="lightboxCaption"></p>
+      <div class="lightbox-secret" id="lightboxSecret"></div>
+      <button id="lightboxHeartBtn" class="btn btn-primary" type="button">💖 Thả tim cho ảnh này!</button>
+    </div>
+  </div>
+
+  <!-- Modal Kho Báu Bí Mật -->
+  <div id="secretModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="secretModalTitle">
+    <div class="modal-backdrop" data-close-modal></div>
+    <div class="modal-card secret-card">
+      <button class="modal-close" type="button" data-close-modal aria-label="Đóng">✕</button>
+      <div class="secret-icon">🎁✨💖</div>
+      <h3 id="secretModalTitle"></h3>
+      <p id="secretModalMessage"></p>
+      <button class="btn btn-primary" type="button" data-close-modal>Nhận quà ngay! 🥰</button>
+    </div>
+  </div>
+
+  <script src="config.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
